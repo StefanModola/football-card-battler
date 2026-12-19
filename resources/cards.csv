@@ -1,0 +1,55 @@
+type,id,name,energyCost,club,league,nationality,rarity,overallRating,baseAttack,baseStamina,position,keywords,effectType,effectValue,targetPositionFilter
+UNIT,U01,Pau Cubarsi,1,Barcelona,La Liga,Spain,BASE,78,1,5,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U02,Dani Carvajal,2,Real Madrid,La Liga,Spain,BASE,84,2,6,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U03,Gavi,2,Barcelona,La Liga,Spain,BASE,83,2,5,MID,ON_DEPLOY,BUFF_BOTH,1,NONE
+UNIT,U04,Eduardo Camavinga,3,Real Madrid,La Liga,France,BASE,83,2,6,MID,ON_DEPLOY,DRAW_CARD,1,NONE
+UNIT,U05,Ferran Torres,3,Barcelona,La Liga,Spain,BASE,81,3,5,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U06,Federico Valverde,4,Real Madrid,La Liga,Uruguay,BASE,87,3,7,MID,ON_DEPLOY,BUFF_ATTACK,1,NONE
+UNIT,U07,Ronald Araujo,4,Barcelona,La Liga,Uruguay,BASE,86,2,9,DEF,INTERCEPTOR|ON_EXHAUST,GAIN_SHIELD,2,NONE
+UNIT,U08,Pedri,5,Barcelona,La Liga,Spain,FANS_FAVOURITE,88,3,7,MID,ON_DEPLOY,DRAW_CARD,2,NONE
+UNIT,U09,Jude Bellingham,6,Real Madrid,La Liga,England,TOP_MASTER,90,4,8,MID,ON_DEPLOY,BUFF_BOTH,2,NONE
+UNIT,U10,Lamine Yamal,5,Barcelona,La Liga,Spain,INVINCIBLE,89,5,6,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U31,Alejandro Balde,1,Barcelona,La Liga,Spain,BASE,81,1,4,DEF,NONE,NONE,0,NONE
+UNIT,U32,Fran Garcia,2,Real Madrid,La Liga,Spain,BASE,79,2,5,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U33,Fermin Lopez,2,Barcelona,La Liga,Spain,BASE,80,2,5,MID,ON_DEPLOY,DAMAGE,1,NONE
+UNIT,U34,Aurelien Tchouameni,3,Real Madrid,La Liga,France,BASE,85,2,7,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U35,Rodrygo,4,Real Madrid,La Liga,Brazil,BASE,86,4,5,FWD,NONE,NONE,0,NONE
+UNIT,U11,Rico Lewis,1,Man City,Premier League,England,BASE,77,1,5,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U12,Ben White,2,Arsenal,Premier League,England,BASE,84,2,6,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U13,Curtis Jones,2,Liverpool,Premier League,England,BASE,80,2,5,MID,ON_DEPLOY,DAMAGE,1,NONE
+UNIT,U14,Alexis Mac Allister,3,Liverpool,Premier League,Argentina,BASE,86,2,6,MID,ON_DEPLOY,DRAW_CARD,1,NONE
+UNIT,U15,Gabriel Martinelli,3,Arsenal,Premier League,Brazil,BASE,84,3,5,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U16,William Saliba,4,Arsenal,Premier League,France,BASE,87,2,9,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U17,Phil Foden,4,Man City,Premier League,England,BASE,87,4,6,FWD,NONE,NONE,0,NONE
+UNIT,U18,Bukayo Saka,5,Arsenal,Premier League,England,FANS_FAVOURITE,88,4,6,FWD,ON_DEPLOY,DAMAGE,2,NONE
+UNIT,U19,Mohamed Salah,6,Liverpool,Premier League,Egypt,TOP_MASTER,90,5,7,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U20,Erling Haaland,7,Man City,Premier League,Norway,INVINCIBLE,91,6,9,FWD,ON_EXHAUST,DAMAGE,2,NONE
+UNIT,U36,Harvey Elliott,1,Liverpool,Premier League,England,BASE,79,1,4,MID,ON_DEPLOY,DRAW_CARD,1,NONE
+UNIT,U37,Josko Gvardiol,2,Man City,Premier League,Croatia,BASE,84,2,6,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U38,Declan Rice,3,Arsenal,Premier League,England,BASE,87,2,7,MID,INTERCEPTOR,NONE,0,NONE
+UNIT,U39,Dominik Szoboszlai,3,Liverpool,Premier League,Hungary,BASE,83,3,5,MID,ON_DEPLOY,DAMAGE,1,NONE
+UNIT,U40,Jeremy Doku,4,Man City,Premier League,Belgium,BASE,82,4,5,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U21,Matteo Darmian,1,Inter,Serie A,Italy,BASE,80,1,5,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U22,Davide Calabria,2,AC Milan,Serie A,Italy,BASE,81,2,6,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U23,Manuel Locatelli,2,Juventus,Serie A,Italy,BASE,82,2,6,MID,ON_DEPLOY,GAIN_SHIELD,2,NONE
+UNIT,U24,Nicolo Barella,3,Inter,Serie A,Italy,BASE,87,2,7,MID,ON_DEPLOY,HEAL_STAMINA,2,NONE
+UNIT,U25,Federico Chiesa,3,Juventus,Serie A,Italy,BASE,84,3,5,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U26,Bremer,4,Juventus,Serie A,Brazil,BASE,86,2,9,DEF,INTERCEPTOR|ON_EXHAUST,GAIN_SHIELD,2,NONE
+UNIT,U27,Theo Hernandez,4,AC Milan,Serie A,France,BASE,87,3,7,DEF,NONE,NONE,0,NONE
+UNIT,U28,Alessandro Bastoni,5,Inter,Serie A,Italy,FANS_FAVOURITE,88,2,10,DEF,INTERCEPTOR|ON_DEPLOY,GAIN_SHIELD,3,NONE
+UNIT,U29,Rafael Leao,5,AC Milan,Serie A,Portugal,TOP_MASTER,88,5,6,FWD,QUICK_COUNTER,NONE,0,NONE
+UNIT,U30,Lautaro Martinez,6,Inter,Serie A,Argentina,INVINCIBLE,90,5,8,FWD,ON_DEPLOY,BUFF_ATTACK,2,NONE
+UNIT,U41,Federico Dimarco,1,Inter,Serie A,Italy,BASE,84,1,5,DEF,INTERCEPTOR,NONE,0,NONE
+UNIT,U42,Andrea Cambiaso,2,Juventus,Serie A,Italy,BASE,81,2,6,DEF,ON_DEPLOY,GAIN_SHIELD,2,NONE
+UNIT,U43,Tijjani Reijnders,2,AC Milan,Serie A,Netherlands,BASE,83,2,5,MID,ON_DEPLOY,DRAW_CARD,1,NONE
+UNIT,U44,Hakan Calhanoglu,3,Inter,Serie A,Turkey,BASE,86,2,6,MID,ON_DEPLOY,BUFF_BOTH,1,NONE
+UNIT,U45,Dusan Vlahovic,4,Juventus,Serie A,Serbia,BASE,84,4,6,FWD,NONE,NONE,0,NONE
+SPELL,S01,Through Ball,2,,,,BASE,0,0,0,NONE,NONE,DRAW_CARD,2,NONE
+SPELL,S02,Rondo Drill,2,,,,BASE,0,0,0,NONE,NONE,BUFF_BOTH,1,MID
+SPELL,S03,Total Football,4,,,,FANS_FAVOURITE,0,0,0,NONE,NONE,BUFF_BOTH,2,NONE
+SPELL,S04,High Press,1,,,,BASE,0,0,0,NONE,NONE,DAMAGE,2,NONE
+SPELL,S05,Lethal Finish,2,,,,BASE,0,0,0,NONE,NONE,BUFF_ATTACK,2,FWD
+SPELL,S06,Thunder Strike,4,,,,FANS_FAVOURITE,0,0,0,NONE,NONE,DAMAGE,4,NONE
+SPELL,S07,Park the Bus,2,,,,BASE,0,0,0,NONE,NONE,GAIN_SHIELD,4,NONE
+SPELL,S08,Tactical Recovery,2,,,,BASE,0,0,0,NONE,NONE,HEAL_STAMINA,3,DEF
+SPELL,S09,Iron Curtain,3,,,,FANS_FAVOURITE,0,0,0,NONE,NONE,BUFF_STAMINA,3,DEF

@@ -1,0 +1,313 @@
+@startuml Football_Card_Battler_Class_Diagram
+title Football Card Battler - Complete UML Class Diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+
+package "model" {
+  interface Targetable {
+    + getCurrentHp(): int
+    + takeDamage(amount: int): void
+    + heal(amount: int): void
+    + isDestroyed(): boolean
+    + getDisplayName(): String
+  }
+
+  enum Position {
+    DEF(-1)
+    MID(0)
+    FWD(+1)
+    - goalDamageModifier: int
+    + getGoalDamageModifier(): int
+  }
+
+  enum Rarity {
+    BASE
+    FANS_FAVOURITE
+    TOP_MASTER
+    ICON
+    + isSpecialRarity(): boolean
+  }
+
+  enum Keyword {
+    INTERCEPTOR
+    QUICK_COUNTER
+    ON_DEPLOY
+    ON_EXHAUST
+  }
+
+  enum EffectType {
+    NONE
+    DAMAGE
+    HEAL_STAMINA
+    BUFF_ATTACK
+    BUFF_STAMINA
+    BUFF_BOTH
+    GAIN_SHIELD
+    DRAW_CARD
+  }
+
+  enum ManagerArchetype {
+    TIKI_TAKA
+    GEGENPRESS
+    CATENACCIO
+  }
+
+  abstract class AbstractCard {
+    - id: String
+    - name: String
+    - energyCost: int
+    - club: String
+    - league: String
+    - nationality: String
+    - rarity: Rarity
+    # AbstractCard(id, name, cost, club, league, nation, rarity)
+    # AbstractCard(other: AbstractCard)
+    + {abstract} copy(): AbstractCard
+    + getId(): String
+    + getName(): String
+    + getEnergyCost(): int
+    + getClub(): String
+    + getLeague(): String
+    + getNationality(): String
+    + getRarity(): Rarity
+  }
+
+  class PlayerUnitCard {
+    - overallRating: int
+    - baseAttack: int
+    - baseStamina: int
+    - position: Position
+    - keywords: Set<Keyword>
+    - effectType: EffectType
+    - effectValue: int
+    - bonusAttack: int
+    - bonusStamina: int
+    - chemistryDiamonds: int
+    - currentStamina: int
+    - deployedThisTurn: boolean
+    - canAttackThisTurn: boolean
+    + getEffectiveAttack(): int
+    + getEffectiveMaxStamina(): int
+    + getGoalAttackDamage(): int
+    + setChemistryDiamonds(diamonds: int): void
+    + applyStatBuff(atkDelta: int, staDelta: int): void
+    + canAttackUnit(): boolean
+    + canAttackGoal(): boolean
+    + onNewTurnStart(): void
+    + markAttacked(): void
+    + copy(): PlayerUnitCard
+  }
+
+  class TacticSpellCard {
+    - effectType: EffectType
+    - effectValue: int
+    - targetPositionFilter: Position
+    + getEffectType(): EffectType
+    + getEffectValue(): int
+    + getTargetPositionFilter(): Position
+    + hasPositionFilter(): boolean
+    + copy(): TacticSpellCard
+  }
+
+  class GoalTarget {
+    - ownerName: String
+    - maxHp: int
+    - currentHp: int
+    - shield: int
+    + getMaxHp(): int
+    + getShield(): int
+    + addShield(amount: int): void
+    + getCurrentHp(): int
+    + takeDamage(amount: int): void
+    + heal(amount: int): void
+    + isDestroyed(): boolean
+    + getDisplayName(): String
+  }
+
+  class ManagerCard {
+    - id: String
+    - name: String
+    - archetype: ManagerArchetype
+    - powerCost: int
+    - powerUsedThisTurn: boolean
+    + canUsePower(availableEnergy: int): boolean
+    + resetTurnState(): void
+    + markPowerUsed(): void
+    + copy(): ManagerCard
+  }
+
+  class PlayerState {
+    - playerName: String
+    - goal: GoalTarget
+    - manager: ManagerCard
+    - deck: Deque<AbstractCard>
+    - hand: List<AbstractCard>
+    - pitch: List<PlayerUnitCard>
+    - currentEnergy: int
+    - maxEnergy: int
+    - stoppageTimeCounter: int
+    + drawOpeningHand(count: int): void
+    + drawCard(): AbstractCard
+    + startNewTurn(): void
+    + spendEnergy(amount: int): void
+    + canDeployUnit(): boolean
+    + hasInterceptorOnPitch(): boolean
+  }
+
+  class MatchState {
+    - playerOne: PlayerState
+    - playerTwo: PlayerState
+    - turnNumber: int
+    - activePlayerIndex: int
+    + getActivePlayer(): PlayerState
+    + getInactivePlayer(): PlayerState
+    + switchActivePlayer(): void
+    + isMatchOver(): boolean
+    + getWinner(): PlayerState
+  }
+}
+
+package "engine" {
+  class GameConfig <<final>> {
+    + {static} MAX_GOAL_HP: int = 30
+    + {static} MAX_PITCH_SLOTS: int = 5
+    + {static} MAX_HAND_SIZE: int = 7
+    + {static} START_ENERGY: int = 1
+    + {static} MAX_ENERGY: int = 10
+    + {static} DECK_SIZE: int = 20
+    + {static} MAX_CHEMISTRY_DIAMONDS: int = 3
+    + {static} MANAGER_POWER_COST: int = 2
+  }
+
+  class ChemistryCalculator {
+    + calculateDiamondsForUnit(unit: PlayerUnitCard, pitch: List<PlayerUnitCard>): int
+    + updatePitchChemistry(pitch: List<PlayerUnitCard>): void
+  }
+
+  class MatchEngine {
+    - matchState: MatchState
+    - chemistryCalculator: ChemistryCalculator
+    - combatLog: List<String>
+    - statsByPlayer: Map<PlayerState, MatchStats>
+    + endTurn(): void
+    + playUnitCard(card: PlayerUnitCard, optionalTarget: Targetable): void
+    + playSpellCard(card: TacticSpellCard, target: Targetable): void
+    + attackUnit(attacker: PlayerUnitCard, defender: PlayerUnitCard): void
+    + attackGoal(attacker: PlayerUnitCard): void
+    + useManagerPower(optionalTarget: Targetable): void
+    + getMatchStats(player: PlayerState): MatchStats
+    + isMatchOver(): boolean
+    + getWinner(): PlayerState
+  }
+
+  class BotOpponent {
+    - lastAction: BotAction
+    + playTurn(engine: MatchEngine): void
+    + playNextAction(engine: MatchEngine): boolean
+    + getLastAction(): BotAction
+  }
+
+  class DraftSession {
+    - allUnits: List<PlayerUnitCard>
+    - allSpells: List<TacticSpellCard>
+    - schedule: List<PickTier>
+    - draftedDeck: List<AbstractCard>
+    - currentChoices: List<AbstractCard>
+    + pickCard(choiceIndex: int): void
+    + isComplete(): boolean
+    + getCurrentChoices(): List<AbstractCard>
+    + getDraftedDeck(): List<AbstractCard>
+    + {static} autoDraftBotDeck(cardCatalog: Map<String, AbstractCard>): List<AbstractCard>
+  }
+}
+
+package "io" {
+  class CsvDataLoader {
+    + loadManagers(resourcePath: String): Map<String, ManagerCard>
+    + loadCards(resourcePath: String): Map<String, AbstractCard>
+    + loadStarterDecks(resourcePath: String, cardCatalog: Map<String, AbstractCard>): Map<String, List<AbstractCard>>
+    + loadStarterDeckManagers(resourcePath: String): Map<String, String>
+  }
+}
+
+package "ui" {
+  class SetupFrame {
+    + {static} main(args: String[]): void
+    + {static} showTutorialDialog(parent: JFrame): void
+    - startMatch(): void
+    - startDraft(): void
+    - startDemoMatch(): void
+  }
+
+  class DraftFrame {
+    - draftSession: DraftSession
+    - refreshDraftUi(): void
+    - updateChemistryTracker(...): void
+    - launchDraftMatch(): void
+  }
+
+  class MatchArenaFrame {
+    - engine: MatchEngine
+    - botOpponent: BotOpponent
+    - demoMode: boolean
+    - refreshBoard(): void
+    - startDemoAutoPlay(): void
+    - showFullTimeDialog(winner: PlayerState): void
+  }
+
+  class FootballCardComponent {
+    - card: AbstractCard
+    + setValidTarget(valid: boolean, color: Color): void
+    + setDimmed(dimmed: boolean): void
+    + {static} drawNationFlag(...): void
+    + {static} drawClubBadge(...): void
+    + {static} drawLeagueBadge(...): void
+  }
+
+  class PitchPanel
+  class AnimationOverlay {
+    + playStrike(from: Point, to: Point, color: Color): void
+    + playBurst(center: Point, color: Color): void
+    + showFloatingText(at: Point, text: String, color: Color): void
+    + showActionBanner(title: String, detail: String, accent: Color): void
+  }
+}
+
+AbstractCard <|-- PlayerUnitCard
+AbstractCard <|-- TacticSpellCard
+Targetable <|.. PlayerUnitCard
+Targetable <|.. GoalTarget
+
+AbstractCard --> Rarity
+PlayerUnitCard --> Position
+PlayerUnitCard --> Keyword
+PlayerUnitCard --> EffectType
+TacticSpellCard --> EffectType
+TacticSpellCard --> Position
+ManagerCard --> ManagerArchetype
+
+PlayerState *-- GoalTarget
+PlayerState *-- ManagerCard
+PlayerState o-- AbstractCard
+PlayerState o-- PlayerUnitCard
+MatchState *-- PlayerState
+
+MatchEngine *-- MatchState
+MatchEngine *-- ChemistryCalculator
+BotOpponent ..> MatchEngine
+DraftSession o-- AbstractCard
+CsvDataLoader ..> AbstractCard
+CsvDataLoader ..> ManagerCard
+
+SetupFrame ..> CsvDataLoader
+SetupFrame ..> DraftFrame
+SetupFrame ..> MatchArenaFrame
+DraftFrame *-- DraftSession
+DraftFrame *-- FootballCardComponent
+MatchArenaFrame *-- MatchEngine
+MatchArenaFrame *-- BotOpponent
+MatchArenaFrame *-- PitchPanel
+MatchArenaFrame *-- AnimationOverlay
+MatchArenaFrame *-- FootballCardComponent
+@enduml

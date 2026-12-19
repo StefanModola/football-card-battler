@@ -1,0 +1,33 @@
+# Compiled Java bytecode & build outputs
+*.class
+out/
+out_test/
+build/
+target/
+*.jar
+*.war
+*.ear
+
+# IntelliJ IDEA metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# BlueJ metadata
+*.ctxt
+package.bluej
+README.TXT
+
+# Binary university report exports (Markdown & UML sources/PNGs remain tracked)
+docs/*.docx
+docs/*.pdf
+
+# Logs, temporary & OS files
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

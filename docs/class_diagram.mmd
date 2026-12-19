@@ -1,0 +1,192 @@
+classDiagram
+    class Targetable {
+        <<interface>>
+        +getCurrentHp() int
+        +takeDamage(amount int) void
+        +heal(amount int) void
+        +isDestroyed() boolean
+        +getDisplayName() String
+    }
+
+    class AbstractCard {
+        <<abstract>>
+        -id String
+        -name String
+        -energyCost int
+        -club String
+        -league String
+        -nationality String
+        -rarity Rarity
+        +copy()* AbstractCard
+        +getId() String
+        +getName() String
+        +getEnergyCost() int
+        +getClub() String
+        +getLeague() String
+        +getNationality() String
+        +getRarity() Rarity
+    }
+
+    class PlayerUnitCard {
+        -overallRating int
+        -baseAttack int
+        -baseStamina int
+        -position Position
+        -keywords Set~Keyword~
+        -effectType EffectType
+        -effectValue int
+        -chemistryDiamonds int
+        -currentStamina int
+        +getEffectiveAttack() int
+        +getEffectiveMaxStamina() int
+        +getGoalAttackDamage() int
+        +setChemistryDiamonds(diamonds int) void
+        +applyStatBuff(atk int, sta int) void
+        +canAttackUnit() boolean
+        +canAttackGoal() boolean
+        +copy() PlayerUnitCard
+    }
+
+    class TacticSpellCard {
+        -effectType EffectType
+        -effectValue int
+        -targetPositionFilter Position
+        +getEffectType() EffectType
+        +getEffectValue() int
+        +hasPositionFilter() boolean
+        +copy() TacticSpellCard
+    }
+
+    class GoalTarget {
+        -ownerName String
+        -maxHp int
+        -currentHp int
+        -shield int
+        +addShield(amount int) void
+        +getShield() int
+        +takeDamage(amount int) void
+        +heal(amount int) void
+        +isDestroyed() boolean
+    }
+
+    class ManagerCard {
+        -id String
+        -name String
+        -archetype ManagerArchetype
+        -powerCost int
+        -powerUsedThisTurn boolean
+        +canUsePower(energy int) boolean
+        +resetTurnState() void
+        +markPowerUsed() void
+        +copy() ManagerCard
+    }
+
+    class PlayerState {
+        -playerName String
+        -goal GoalTarget
+        -manager ManagerCard
+        -deck Deque~AbstractCard~
+        -hand List~AbstractCard~
+        -pitch List~PlayerUnitCard~
+        -currentEnergy int
+        -maxEnergy int
+        +drawOpeningHand(count int) void
+        +drawCard() AbstractCard
+        +startNewTurn() void
+        +spendEnergy(amount int) void
+    }
+
+    class MatchState {
+        -playerOne PlayerState
+        -playerTwo PlayerState
+        -turnNumber int
+        -activePlayerIndex int
+        +getActivePlayer() PlayerState
+        +getInactivePlayer() PlayerState
+        +switchActivePlayer() void
+        +isMatchOver() boolean
+        +getWinner() PlayerState
+    }
+
+    class ChemistryCalculator {
+        +calculateDiamondsForUnit(unit PlayerUnitCard, pitch List) int
+        +updatePitchChemistry(pitch List) void
+    }
+
+    class MatchEngine {
+        -matchState MatchState
+        -chemistryCalculator ChemistryCalculator
+        -combatLog List~String~
+        +endTurn() void
+        +playUnitCard(card PlayerUnitCard, target Targetable) void
+        +playSpellCard(card TacticSpellCard, target Targetable) void
+        +attackUnit(attacker PlayerUnitCard, defender PlayerUnitCard) void
+        +attackGoal(attacker PlayerUnitCard) void
+        +useManagerPower(target Targetable) void
+        +getMatchStats(player PlayerState) MatchStats
+    }
+
+    class BotOpponent {
+        -lastAction BotAction
+        +playTurn(engine MatchEngine) void
+        +playNextAction(engine MatchEngine) boolean
+        +getLastAction() BotAction
+    }
+
+    class DraftSession {
+        -schedule List~PickTier~
+        -draftedDeck List~AbstractCard~
+        -currentChoices List~AbstractCard~
+        +pickCard(choiceIndex int) void
+        +isComplete() boolean
+        +autoDraftBotDeck(catalog Map)$ List~AbstractCard~
+    }
+
+    class CsvDataLoader {
+        +loadManagers(path String) Map
+        +loadCards(path String) Map
+        +loadStarterDecks(path String, catalog Map) Map
+    }
+
+    class SetupFrame {
+        +main(args String[])$ void
+        +showTutorialDialog(parent JFrame)$ void
+    }
+
+    class DraftFrame {
+        -draftSession DraftSession
+    }
+
+    class MatchArenaFrame {
+        -engine MatchEngine
+        -botOpponent BotOpponent
+        -demoMode boolean
+    }
+
+    class FootballCardComponent
+    class PitchPanel
+    class AnimationOverlay
+
+    AbstractCard <|-- PlayerUnitCard
+    AbstractCard <|-- TacticSpellCard
+    Targetable <|.. PlayerUnitCard
+    Targetable <|.. GoalTarget
+    PlayerState *-- GoalTarget
+    PlayerState *-- ManagerCard
+    PlayerState o-- AbstractCard
+    MatchState *-- PlayerState
+    MatchEngine *-- MatchState
+    MatchEngine *-- ChemistryCalculator
+    BotOpponent ..> MatchEngine
+    DraftSession o-- AbstractCard
+    CsvDataLoader ..> AbstractCard
+    SetupFrame ..> CsvDataLoader
+    SetupFrame ..> DraftFrame
+    SetupFrame ..> MatchArenaFrame
+    DraftFrame *-- DraftSession
+    DraftFrame *-- FootballCardComponent
+    MatchArenaFrame *-- MatchEngine
+    MatchArenaFrame *-- BotOpponent
+    MatchArenaFrame *-- PitchPanel
+    MatchArenaFrame *-- AnimationOverlay
+    MatchArenaFrame *-- FootballCardComponent
